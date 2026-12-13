@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 100">
+<defs><g id="frame" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="39" opacity=".25"/><circle cx="50" cy="50" r="31" opacity=".55"/></g></defs>
+<g color="#ed875f" transform="translate(0)"><use href="#frame"/><path d="M50 18L65 48 50 82 35 48zM50 32l-8 18 8 18 8-18z" fill="currentColor" opacity=".9"/></g>
+<g color="#68c4e4" transform="translate(100)"><use href="#frame"/><path d="M20 48Q35 28 50 48T80 48M20 60Q35 40 50 60T80 60" fill="none"/><path d="M50 18v64" opacity=".5"/></g>
+<g color="#9acb72" transform="translate(200)"><use href="#frame"/><path d="M50 17L79 50 50 83 21 50z"/><path d="M50 30v40M30 50h40M36 36l28 28M64 36L36 64"/></g>
+<g color="#edce72" transform="translate(300)"><use href="#frame"/><circle cx="50" cy="50" r="17"/><path d="M50 12v18M50 70v18M12 50h18M70 50h18M23 23l13 13M64 64l13 13M77 23L64 36M36 64L23 77"/></g>
+<g color="#b59ae9" transform="translate(400)"><use href="#frame"/><path d="M50 17L70 38 62 68 38 68 30 38zM50 17v66M30 38l40 30M70 38L30 68"/></g>
+<g color="#9de4df" transform="translate(500)"><use href="#frame"/><path d="M50 15L76 60H24zM50 33v28M39 50h22M50 15v-7"/></g>
+</svg>
