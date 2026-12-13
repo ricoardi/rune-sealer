@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a17">
+<title>Rune Sealer — The Forest Trial</title>
+<style>
+:root{--bg:#0b1210;--panel:#14211c;--panel2:#1a2b23;--line:#34483b;--muted:#a2b3a6;--gold:#e5c77a;--green:#83d6a0;--red:#e78375}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#f1f4ed;font-family:Inter,system-ui,Segoe UI,sans-serif;background:radial-gradient(ellipse at 50% -15%,#34513b 0%,#17271f 38%,#0b1210 78%);padding:28px 16px 50px}
+.wrap{max-width:900px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px}.brand{letter-spacing:.18em;font-size:12px;color:var(--gold);font-weight:800}.tag{border:1px solid #52684f;border-radius:99px;padding:7px 12px;color:#c8d7c9;font-size:11px;letter-spacing:.12em}
+.hero{text-align:center;margin:28px 0 25px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.28em;font-weight:800}.hero h1{font-family:Georgia,serif;font-size:clamp(36px,7vw,58px);font-weight:500;margin:10px 0 8px;letter-spacing:.02em}.hero p{color:var(--muted);margin:0 auto;max-width:560px;line-height:1.6;font-size:14px}
+.layout{display:grid;grid-template-columns:1fr 290px;gap:16px;align-items:start}.panel{background:linear-gradient(150deg,#1b2c23ed,#111c17f2);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px #0005;padding:20px}
+.panel h2{font-size:13px;letter-spacing:.15em;color:var(--gold);margin:0 0 16px;text-transform:uppercase}.toolbar{display:flex;gap:8px;margin-bottom:16px}.mode{flex:1;border:1px solid var(--line);background:#0e1813;color:#c8d4ca;padding:11px;border-radius:10px;cursor:pointer;font-weight:700}.mode.active{background:#354d39;border-color:#8eaa78;color:#fff}
+.slots{display:flex;justify-content:center;gap:clamp(8px,2vw,15px);padding:18px 5px 20px}.slot{width:clamp(43px,10vw,64px);aspect-ratio:1;border-radius:50%;border:2px dashed #607365;background:#0b1510;display:grid;place-items:center;box-shadow:inset 0 0 16px #0008;transition:.15s}.slot.filled{border:2px solid #d7d9c2;box-shadow:0 0 18px color-mix(in srgb,var(--rune) 40%,transparent),inset 0 0 12px #fff2}.gem{width:65%;height:65%;border-radius:35% 35% 42% 42%;transform:rotate(45deg);background:var(--rune);box-shadow:inset 3px 3px 7px #fff8,inset -5px -5px 8px #0005,0 0 15px color-mix(in srgb,var(--rune) 70%,transparent)}
+.palette{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:2px 0 15px}.rune{border:1px solid #526457;background:#0e1913;border-radius:12px;min-height:62px;display:grid;place-items:center;cursor:pointer;transition:.15s}.rune:hover{transform:translateY(-3px);border-color:var(--gold);background:#23372a}.rune .gem{width:25px;height:25px}.rune small{font-size:9px;color:#aebcaf;margin-top:4px}
+.actions{display:flex;gap:9px}.btn{border:0;border-radius:10px;padding:12px 15px;font-weight:800;cursor:pointer}.primary{background:var(--gold);color:#1c2118;flex:1}.secondary{background:#293b30;color:#dbe6da;border:1px solid #506451}.btn:disabled{opacity:.4;cursor:not-allowed}
+.message{margin-top:13px;min-height:24px;text-align:center;color:var(--muted);font-size:13px}.history{display:flex;flex-direction:column;gap:8px;max-height:390px;overflow:auto}.guess{display:flex;align-items:center;justify-content:space-between;background:#0e1813;border:1px solid #293b30;padding:9px 11px;border-radius:10px}.mini{display:flex;gap:5px}.mini .gem{width:17px;height:17px}.feedback{display:flex;gap:4px}.peg{width:9px;height:9px;border-radius:50%;background:#526257}.peg.exact{background:#7ed69b;box-shadow:0 0 7px #7ed69b88}.peg.misplaced{background:#e4c36d;box-shadow:0 0 7px #e4c36d88}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:17px}.stat{background:#0e1813;border:1px solid #293b30;border-radius:10px;padding:11px}.stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase}.stat strong{font-size:22px;color:#f1e4b8}.rules{font-size:12px;color:#aebcaf;line-height:1.65}.rules b{color:#e8d9a6}.legend{display:flex;gap:12px;margin-top:10px;font-size:11px;color:#c5d0c5}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.dot.g{background:#7ed69b}.dot.y{background:#e4c36d}
+.overlay{position:fixed;inset:0;background:#050a08d9;display:none;place-items:center;padding:20px;z-index:5}.overlay.show{display:grid}.modal{max-width:420px;width:100%;text-align:center;background:#17271f;border:1px solid #6d805f;border-radius:18px;padding:28px;box-shadow:0 20px 70px #000}.modal h2{font:32px Georgia;color:var(--gold);margin:5px}.modal p{color:#bdc9bd;line-height:1.6}.modal .btn{width:100%;margin-top:12px}
+footer{text-align:center;color:#738477;font-size:11px;margin-top:24px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.panel.side{order:2}.history{max-height:210px}.hero{margin-top:18px}.panel{padding:16px}.top{margin-bottom:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">✦ FOREST ARCHIVES</div><div class="tag">AN ANCIENT RUNE TRIAL</div></div>
+  <header class="hero"><div class="eyebrow">THE LOST SHRINE</div><h1>Rune Sealer</h1><p>Segel kuno menghalangi jalan di dalam hutan. Temukan susunan rune yang tepat sebelum energi percobaanmu habis.</p></header>
+  <main class="layout">
+    <section class="panel">
+      <h2>Choose your trial</h2>
+      <div class="toolbar"><button class="mode active" data-size="3">3 RUNE · NOVICE</button><button class="mode" data-size="5">5 RUNE · MASTER</button></div>
+      <div class="stats"><div class="stat"><small>Attempts left</small><strong id="left">10</strong></div><div class="stat"><small>Current seal</small><strong id="seal">3 slots</strong></div></div>
+      <h2>Your combination</h2><div class="slots" id="slots"></div>
+      <h2>Rune collection</h2><div class="palette" id="palette"></div>
+      <div class="actions"><button class="btn secondary" id="clear">Clear</button><button class="btn primary" id="submit" disabled>Break the seal</button></div>
+      <div class="message" id="message" aria-live="polite">Pilih rune untuk mengisi setiap slot.</div>
+    </section>
+    <aside class="panel side">
+      <h2>Trial record</h2><div class="history" id="history"><div class="rules">Belum ada percobaan. Pilih rune, lalu pecahkan segelnya.</div></div>
+      <div style="height:18px"></div><h2>Ancient knowledge</h2>
+      <div class="rules"><b><span class="dot g"></span>Green mark</b><br>Warna dan posisi rune sudah tepat.<br><br><b><span class="dot y"></span>Gold mark</b><br>Warna rune benar, tetapi posisinya salah.<br><br>Rune yang sama dapat muncul lebih dari sekali. Urutan sangat menentukan keberhasilanmu.</div>
+      <div class="legend"><span><i class="dot g"></i>Exact</span><span><i class="dot y"></i>Misplaced</span></div>
+    </aside>
+  </main>
+  <footer>RUNE SEALER · ORIGINAL BROWSER PUZZLE · NO INSTALLATION REQUIRED</footer>
+</div>
+<div class="overlay" id="overlay"><div class="modal"><div class="eyebrow" id="resultEyebrow">SEAL OPENED</div><h2 id="resultTitle">Victory!</h2><p id="resultText"></p><button class="btn primary" id="again">Play again</button></div></div>
+<script>
+(() => {
+ const runes=[
+  {name:'Ember',color:'#e76b4b'},{name:'Tide',color:'#4da9d6'},
+  {name:'Moss',color:'#79b85b'},{name:'Sun',color:'#e7c45b'},
+  {name:'Violet',color:'#a78be0'},{name:'Frost',color:'#9bdedb'}
+ ];
+ let size=3,secret=[],guess=[],history=[],attempts=10,locked=false;
+ const $=id=>document.getElementById(id);
+ const slots=$('slots'),palette=$('palette'),submit=$('submit');
+ function newGame(n=size){
+  size=n;secret=Array.from({length:size},()=>Math.floor(Math.random()*runes.length));
+  guess=Array(size).fill(null);history=[];attempts=10;locked=false;
+  $('seal').textContent=size+' slots';$('left').textContent=attempts;
+  $('message').textContent='Pilih rune untuk mengisi setiap slot.';
+  $('history').innerHTML='<div class="rules">Belum ada percobaan. Pilih rune, lalu pecahkan segelnya.</div>';
+  $('overlay').classList.remove('show');
+  document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',+b.dataset.size===size));
+  render();
+ }
+ function render(){
+  slots.innerHTML='';
+  guess.forEach((v,i)=>{const s=document.createElement('button');s.className='slot'+(v!==null?' filled':'');s.title='Slot '+(i+1);s.style.setProperty('--rune',v!==null?runes[v].color:'transparent');s.innerHTML=v!==null?'<span class="gem"></span>':'<span style="color:#718275;font-size:12px">'+(i+1)+'</span>';s.onclick=()=>{guess[i]=null;render()};slots.appendChild(s)});
+  palette.innerHTML='';
+  runes.forEach((r,i)=>{const b=document.createElement('button');b.className='rune';b.innerHTML='<span class="gem" style="--rune:'+r.color+'"></span><small>'+r.name+'</small>';b.onclick=()=>addRune(i);palette.appendChild(b)});
+  submit.disabled=guess.some(v=>v===null)||locked;
+ }
+ function addRune(i){if(locked)return;let index=guess.indexOf(null);if(index<0){index=guess.length-1}guess[index]=i;render()}
+ function score(g,s){
+  let exact=0,remainingS=[],remainingG=[];
+  g.forEach((v,i)=>{if(v===s[i])exact++;else{remainingG.push(v);remainingS.push(s[i])}});
+  let misplaced=0;remainingG.forEach(v=>{const i=remainingS.indexOf(v);if(i!==-1){misplaced++;remainingS.splice(i,1)}});
+  return {exact,misplaced};
+ }
+ function addHistory(g,result){
+  const row=document.createElement('div');row.className='guess';
+  const gems=document.createElement('div');gems.className='mini';
+  g.forEach(v=>{const x=document.createElement('span');x.className='gem';x.style.setProperty('--rune',runes[v].color);gems.appendChild(x)});
+  const fb=document.createElement('div');fb.className='feedback';
+  for(let i=0;i<result.exact;i++){const p=document.createElement('i');p.className='peg exact';fb.appendChild(p)}
+  for(let i=0;i<result.misplaced;i++){const p=document.createElement('i');p.className='peg misplaced';fb.appendChild(p)}
+  row.append(gems,fb);$('history').prepend(row);
+ }
+ function finish(win){
+  locked=true;submit.disabled=true;
+  $('resultEyebrow').textContent=win?'SEAL OPENED':'TRIAL FAILED';
+  $('resultTitle').textContent=win?'The forest remembers you':'The seal remains closed';
+  $('resultText').textContent=win?'Kombinasi rune berhasil ditemukan dalam '+(11-attempts)+' percobaan. Segel kuno kini terbuka.':'Kesempatan habis. Susunan rune yang benar adalah: '+secret.map(i=>runes[i].name).join(' · ')+'.';
+  $('overlay').classList.add('show');
+ }
+ submit.onclick=()=>{
+  if(locked||guess.some(v=>v===null))return;
+  const result=score(guess,secret);addHistory([...guess],result);attempts--;$('left').textContent=attempts;
+  if(result.exact===size){$('message').textContent='Segel berhasil dibuka!';finish(true);return}
+  if(attempts===0){$('message').textContent='Energi percobaan telah habis.';finish(false);return}
+  $('message').textContent=result.exact+' tepat · '+result.misplaced+' salah posisi. Coba susunan lain.';
+  guess=Array(size).fill(null);render();
+ };
+ $('clear').onclick=()=>{if(!locked){guess=Array(size).fill(null);render();$('message').textContent='Pilihan dibersihkan.'}};
+ $('again').onclick=()=>newGame(size);
+ document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>newGame(+b.dataset.size));
+ newGame();
+})();
+</script>
+</body>
+</html>
