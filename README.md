@@ -1,5 +1,7 @@
 # Rune Sealer — The Forest Archives
 
+Visit : https://ricoardi.github.io/rune-sealer/
+
 Game puzzle deduksi rune bernuansa dongeng hutan. Pemain harus menemukan urutan rune rahasia berdasarkan petunjuk angka **G** (warna dan posisi tepat) dan **Y** (warna benar, posisi salah).
 
 ## Fitur
