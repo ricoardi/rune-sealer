@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" fill="none">
+ <defs><linearGradient id="deer" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d7c38a"/><stop offset="1" stop-color="#6c8967"/></linearGradient><linearGradient id="turtle" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8fb58a"/><stop offset="1" stop-color="#355d4a"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="5"/></filter></defs>
+ <!-- distant fireflies -->
+ <g fill="#d9e99b" opacity=".75"><circle cx="80" cy="80" r="3"/><circle cx="160" cy="130" r="2"/><circle cx="990" cy="62" r="3"/><circle cx="1080" cy="115" r="2"/><circle cx="760" cy="42" r="2"/></g>
+ <!-- small woodland deer -->
+ <g transform="translate(790 48)" fill="url(#deer)" stroke="#9db18a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M54 88 Q75 59 125 69 Q155 75 164 101 L153 120 81 121 63 111Z"/><path d="M132 76 Q144 49 160 39 L178 44 184 67 166 85Z"/><path d="M163 43 Q151 22 154 5 M163 42 Q179 24 178 8 M154 6 L145 1 M178 8 L188 1" fill="none" stroke="#cbbd8b" stroke-width="5"/><path d="M83 111 L78 171 M105 113 L111 171 M143 112 L151 168 M157 110 L169 163" fill="none" stroke="#9eaa7b" stroke-width="9"/><path d="M53 91 Q32 81 27 63" fill="none" stroke="#cbbd8b" stroke-width="7"/><circle cx="171" cy="60" r="3" fill="#17251b" stroke="none"/>
+ </g>
+ <!-- mossy turtle -->
+ <g transform="translate(250 142)" stroke="#91b78b" stroke-width="3" stroke-linejoin="round">
+  <path d="M24 48 Q28 5 89 3 Q147 8 151 48Z" fill="url(#turtle)"/><path d="M43 43 Q47 14 88 12 Q129 15 135 43" stroke="#c2d29b" opacity=".55"/><path d="M89 13 L88 45 M50 23 L124 36 M123 22 L53 37" opacity=".45"/><path d="M18 45 Q2 42 0 57 Q8 70 29 62 M145 46 Q168 41 175 55 Q168 72 145 63 M52 49 Q40 67 54 75 L72 73 76 53 M113 49 Q127 67 113 75 L96 73 92 53" fill="#6f9a70"/><path d="M146 33 Q166 24 179 36 L180 49 158 53" fill="#86aa7c"/><circle cx="169" cy="39" r="2.5" fill="#15241a" stroke="none"/>
+ </g>
+</svg>
