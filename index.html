@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1511">
+<title>Rune Sealer — Forest Trial</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><i class="firefly"></i><i class="firefly"></i><i class="firefly"></i><i class="firefly"></i><i class="firefly"></i><span class="butterfly">🦋</span></div>
+<img class="fauna" src="assets/forest-fauna.svg" alt="" aria-hidden="true">
+<div class="shell">
+ <header class="topbar"><div class="brand"><span class="crest">✧</span><span>THE FOREST ARCHIVES</span></div><div class="topbar-tools"><div class="topmeta">ANCIENT SEAL CHALLENGE&nbsp; · &nbsp;NO. 07</div><button class="theme-switch" id="themeSwitch" type="button" aria-label="Ganti tema"><span class="theme-switch-icon" aria-hidden="true">☾</span><span class="theme-switch-label">ARCANE NEXUS</span><span class="theme-switch-state">OFF</span></button></div></header>
+ <section class="hero"><div class="kicker">THE LOST SHRINE</div><h1>Rune Sealer</h1><p>Di balik kabut hutan, segel kuno menjaga rahasia yang terlupakan. Pecahkan urutan rune untuk membuka gerbang kuil.</p></section>
+ <section class="trialbar">
+  <section class="panel trial-panel">
+   <div class="panelhead"><div class="section-title">01 / SELECT YOUR TRIAL</div><div class="subtle">Choose seal complexity</div></div>
+   <div class="modes"><button class="mode active" data-size="3">3 RUNE · NOVICE</button><button class="mode" data-size="5">5 RUNE · MASTER</button></div>
+   <div class="stats">
+    <div class="stat"><label>Attempts left</label><strong id="left">10</strong></div>
+    <div class="stat"><label>Rune slots</label><strong id="slotcount">03</strong></div>
+    <div class="stat"><label>Attempt no.</label><strong id="turn">01</strong></div>
+   </div>
+  </section>
+  <section class="panel story-top">
+   <div class="story-top-copy"><span class="story-mark">✧</span><span><b>THE LOST CHRONICLE</b><small>Temukan kisah di balik enam rune dan rahasia Rimba Arunika.</small></span></div>
+   <button class="story-button" id="openStory" type="button"><span>✦</span> STORY <span class="story-arrow">↗</span></button>
+   <span class="story-firefly sf-one">✦</span><span class="story-firefly sf-two">✧</span>
+  </section>
+ </section>
+ <main class="layout">
+  <section class="panel game-panel">
+   <div class="panelhead"><div class="section-title">02 / SET THE RUNE ORDER</div><div class="subtle">Tap a slot to clear</div></div>
+   <div class="board"><span class="board-butterfly" aria-hidden="true">🦋</span><span class="board-mote mote-one" aria-hidden="true">✦</span><span class="board-mote mote-two" aria-hidden="true">✧</span><span class="board-turtle" aria-hidden="true">🐢</span><span class="board-moth moth-a" aria-hidden="true">🦌</span><span class="board-moth moth-b" aria-hidden="true">🦋</span><span class="board-particle particle-a" aria-hidden="true">✧</span><span class="board-particle particle-b" aria-hidden="true">✦</span><div class="slots" id="slots"></div><div class="boardnote">Pilih rune dari koleksi di bawah untuk mengisi slot bernomor.</div></div>
+   <div class="panelhead" style="margin:20px 0 0"><div class="section-title">03 / RUNE COLLECTION</div><div class="subtle">6 elemental symbols</div></div>
+   <div class="runegrid" id="palette"></div><p class="boardnote">Rune boleh digunakan lebih dari sekali. Contoh kombinasi: Ember · Ember · Tide.</p>
+   <div class="actions"><button class="btn secondary" id="clear">RESET</button><button class="btn primary" id="submit" disabled>TEST THE SEAL&nbsp; →</button></div>
+   <div class="message" id="message" aria-live="polite">Pilih rune untuk setiap slot, lalu uji segelnya.</div>
+  </section>
+  <aside class="panel side">
+   <div class="panelhead"><div class="section-title">04 / SEAL RECORD</div><div class="subtle" id="recordcount">0 / 10 · OLDEST → NEWEST</div></div>
+   <div class="record-creature record-deer" aria-hidden="true">🦌</div><div class="record-creature record-butterfly" aria-hidden="true">🦋</div><div class="record-creature record-wisp" aria-hidden="true">✧</div><div class="record-firefly record-firefly-a" aria-hidden="true">✦</div><div class="record-firefly record-firefly-b" aria-hidden="true">✧</div><div class="history" id="history"><div class="empty-history">Riwayat tebakan akan muncul di sini. Perhatikan angka petunjuk untuk menyusun kombinasi berikutnya.</div></div>
+   <div style="height:20px"></div>
+   <div class="section-title">HOW TO READ THE CLUES</div>
+   <div class="legend">
+    <div class="legendrow"><span class="legendbadge green">G</span><span><b style="color:#85d9a1">Green number</b><br>Jumlah rune dengan simbol dan posisi yang tepat.</span></div>
+    <div class="legendrow"><span class="legendbadge gold">Y</span><span><b style="color:#e8c66e">Gold number</b><br>Jumlah rune dengan simbol benar, tetapi posisi salah.</span></div>
+   </div>
+   <div class="hint"><b>Catatan:</b> Angka G dan Y menunjukkan jumlah, bukan posisi rune tertentu. Satu warna bisa muncul lebih dari sekali.</div>
+  </aside>
+ </main>
+ <footer>RUNE SEALER · THE FOREST ARCHIVES · MAY THE OLD SPIRITS GUIDE YOU</footer>
+</div>
+<div class="modalback" id="modal"><div class="modal"><div class="sigil">✧</div><div class="kicker" id="resultKicker">SEAL OPENED</div><h2 id="resultTitle">The gate is open</h2><p id="resultText"></p><button class="btn primary" id="again">PLAY AGAIN</button></div></div>
+
+<div class="book-backdrop" id="storyModal" aria-hidden="true">
+ <section class="book-modal" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
+  <button class="book-close" id="closeStory" type="button" aria-label="Tutup cerita">×</button>
+  <div class="book-coverline"><span>THE FOREST ARCHIVES</span><span>CHAPTER  VII</span></div>
+  <div class="book-spread">
+   <article class="book-page page-left"><div class="page-ornament">✧ ❧ ✧</div><div class="page-kicker">PROLOGUE · THE FIRST LIGHT</div><h2 id="bookTitle">Legenda Segel<br>Rimba Arunika</h2><div class="book-illustration" aria-hidden="true"><span class="moon">☾</span><span class="tree tree-a">♠</span><span class="tree tree-b">♠</span><span class="shrine">⌂</span><span class="glowbug">✦</span></div><p class="book-quote">“Ketika cahaya pertama jatuh ke bumi, hutan memilih untuk menyimpan rahasianya.”</p><div class="page-number">— 01 —</div></article>
+   <article class="book-page page-right"><div class="page-kicker">THE SIX SPIRITS</div><h3>Enam penjaga, satu rahasia</h3><p>Konon, sebelum kerajaan memiliki nama, di tengah Rimba Arunika mengalir mata air yang mampu memulihkan cahaya dunia. Agar kekuatannya tidak jatuh ke tangan yang serakah, Penjaga Rimba membangun gerbang batu dan menyegelnya dengan enam roh unsur.</p><p><b>Ember</b> menjaga bara kehidupan. <b>Tide</b> mengalirkan ingatan. <b>Moss</b> merawat akar bumi. <b>Solar</b> membawa harapan. <b>Void</b> menyimpan rahasia malam. <b>Frost</b> menjaga kejernihan hati.</p><p>Enam rune itu disusun menjadi urutan rahasia. Banyak pengelana mencoba menebaknya, tetapi hanya mereka yang sabar membaca petunjuk yang dapat membuka gerbang.</p><h3>Ujian sang pengelana</h3><p>Setiap percobaan meninggalkan dua tanda. <b class="green-ink">G</b> menunjukkan rune yang tepat warna dan tempatnya. <b class="gold-ink">Y</b> menandakan rune yang benar, tetapi berada di posisi berbeda. Jumlah seluruh susunan yang mungkin adalah <b id="bookCombos3">216</b> pada ujian tiga rune, atau <b id="bookCombos5">7.776</b> pada ujian lima rune. Rune yang sama boleh muncul lebih dari satu kali dalam satu susunan.</p><p class="book-ending">Ikuti kepakan kupu-kupu cahaya. Hutan akan menjawab mereka yang tekun.</p><div class="page-number">— 02 —</div></article>
+  </div>
+  <div class="book-footer"><span>✦ A TALE FROM ARUNIKA ✦</span><button id="bookDone" type="button">CLOSE THE BOOK</button></div>
+ </section>
+</div>
+
+<script src="js/app.js" defer></script>
+</body></html>
